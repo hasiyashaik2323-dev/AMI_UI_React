@@ -1,0 +1,117 @@
+/* ===== Tabs Styling ===== */
+
+.cmds-dashboards .ant-tabs-nav-wrap {
+  margin-bottom: 0 !important;
+  background-color: aliceblue;
+  position: sticky;
+}
+
+.cmds-dashboards .ant-tabs-tab {
+  background-color: rgba(128, 128, 128, 0.3) !important;
+  color: #000;
+  border-radius: 5px;
+  height: 40px;
+  transition: all 0.3s ease;
+}
+
+.cmds-dashboards  .ant-tabs-tab .ant-tabs-tab-btn {
+  padding: 0 5px;
+  color: #000; /* Default text color */
+}
+
+.cmds-dashboards .ant-tabs-tab-active {
+  background-color: #fff !important;
+  border: 1px solid #089bab;
+  border-radius: 5px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cmds-dashboards .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #3e5c76 !important; /* Active tab text color */
+}
+
+/* Tabs layout spacing */
+.cmds-dashboards :where(.css-dev-only-do-not-override-77tu7h).ant-tabs .ant-tabs-tab + .ant-tabs-tab {
+  margin-left: 2px;
+}
+
+
+/* ===== Sidebar Styling ===== */
+
+ .cmds-dashboards .ant-layout-sider {
+  background-color: #293846 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Scrollbar styling */
+.cmds-dashboards .ant-layout-sider::-webkit-scrollbar {
+  width: 3px;
+}
+.cmds-dashboards .ant-layout-sider::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+.cmds-dashboards .ant-layout-sider::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Menu Item Styles */
+.cmds-dashboards .ant-menu-item {
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
+.cmds-dashboards.ant-menu-item:hover {
+  background-color: rgba(24, 144, 255, 0.4) !important;
+  color: #fff !important;
+}
+.cmds-dashboards .ant-menu-item-selected {
+  background-color: #1890ff !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+.cmds-dashboards .ant-menu-submenu-title {
+  color: #fff !important;
+}
+.cmds-dashboards .ant-menu-item.collapsed {
+  text-align: center;
+  color: #ccc !important;
+}
+
+/* Submenu styling */
+.cmds-dashboards :where(.css-dev-only-do-not-override-77tu7h).ant-menu-submenu-popup .ant-menu-vertical.ant-menu-sub {
+  background-color: #293846 !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Expanded submenu with left border */
+.cmds-dashboards .ant-menu-sub.ant-menu-inline {
+  border-left: 3px solid #1890ff !important;
+  padding-left: 8px;
+}
+.cmds-dashboards .ant-menu-sub.ant-menu-inline:hover {
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+/* Hide sider trigger */
+.cmds-dashboards .ant-layout-sider-trigger {
+  display: none !important;
+}
+
+/* ===== Scrollable Popup Styling ===== */
+.cmds-dashboards .scrollable-popup {
+  max-height: 300px;
+  overflow-y: auto;
+}
+ .cmds-dashboards .scrollable-popup::-webkit-scrollbar {
+  width: 5px;
+}
+.cmds-dashboards .scrollable-popup::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+}
+.cmds-dashboards .scrollable-popup::-webkit-scrollbar-track {
+  background: transparent;
+}

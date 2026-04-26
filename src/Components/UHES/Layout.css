@@ -1,0 +1,182 @@
+.ant-tabs-nav-wrap {
+  margin-bottom: 0 !important;
+  background-color: aliceblue;
+  position: sticky;
+}
+
+.ant-tabs-tab{
+  background-color: #fff !important;
+  color: #000000;
+  border-radius: 5px;
+  height: 35px;
+}
+
+.ant-tabs-tab-btn{
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.ant-tabs-tab-active{
+  background-color: rgba(255, 255, 255) !important;
+  color: #000000;
+}
+
+
+.ant-tabs-tab-active {
+background-color: rgb(255, 255, 255) !important;
+color: white !important;
+box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2) !important; /* Add box shadow */
+border: 1px solid #089bab; /* Add border color */
+border-radius: 5px; /* Optional: make border rounded */
+}
+.ant-tabs-nav {
+margin: 0;
+padding: 0;
+}
+
+.ant-tabs-card .ant-tabs-card-head {
+background-color: #f0f0f0;
+padding: 12px;
+}
+
+.ant-tabs-card .ant-tabs-tab {
+background-color: aliceblue !important;
+font-size: 12px;
+}
+
+.ant-tabs-card .ant-tabs-tab-active {
+font-size: 13px;
+margin-right: 1px;
+font-weight: 600;
+}
+
+.ant-tabs-card {
+background-color: rgb(255, 255, 255);
+}
+
+.ant-tabs-card .ant-tabs-tab-active {
+background-color: #fff !important;
+color: white;
+}
+
+/* Default menu item styles */
+.ant-menu-item {
+color: #fff !important; /* Default text color */
+transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+/* Hover effect */
+.ant-menu-item:hover {
+background-color: #3e5c76 !important; /* Darker background on hover */
+}
+
+/* Active menu item */
+.ant-menu-item-selected {
+background-color: #3e5c76 !important; /* Blue background for active item */
+color: white !important; /* White text for active item */
+border-radius: 4px; /* Optional: Rounded corners */
+}
+
+.ant-layout-sider {
+  overflow-y: auto !important;  /* Enables scrolling */
+  overflow-x: hidden !important; /* Prevents horizontal scrolling */
+}
+
+/* Scrollbar styles */
+.ant-layout-sider::-webkit-scrollbar {
+  width: 3px;  /* Decrease scrollbar width */
+}
+
+.ant-layout-sider::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5); /* Style the scrollbar */
+  border-radius: 10px; /* Make it rounded */
+}
+
+.ant-layout-sider::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1); /* Track background */
+}
+
+
+/* Submenu title styles */
+.ant-menu-submenu-title {
+color: white !important; /* Default text color */
+}
+
+
+/* Collapsed sidebar menu item styles */
+.ant-menu-item.collapsed {
+text-align: center; /* Center text or icons */
+color: #ccc !important; /* Light gray for collapsed items */
+}
+
+.ant-menu-item:hover {
+  background-color: #293846 !important; /* Submenu item hover background */
+  color: white !important;
+}
+
+.ant-layout-sider-trigger {
+  display: none !important;
+}
+
+.ant-menu ant-menu-sub ant-menu-vertical{
+  background-color: #293846 !important; /* Submenu item hover background */
+}
+
+:where(.css-dev-only-do-not-override-77tu7h).ant-menu-submenu-popup .ant-menu-vertical.ant-menu-sub:not([class*='-active']) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #293846 !important;
+}
+
+/* Apply border-left for expanded sub-menu items */
+.ant-menu-sub.ant-menu-inline {
+  border-left: 3px solid #293846 !important; /* Adjust color as needed */
+  padding-left: 8px;
+}
+
+.ant-menu-sub.ant-menu-inline :hover{
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+
+.custom-menu .ant-menu-submenu-popup {
+  background-color: red !important; /* Change this to the color you want */
+}
+
+/* Style for the sidebar */
+.ant-layout-sider {
+background-color: #293846 !important; /* Background color for the sidebar */
+}
+
+.custom-tabs .ant-tabs-tab-active {
+
+background-color: rgb(128, 128, 128,0.9) !important;
+color: #000000;
+}
+
+.custom-tabs .ant-tabs-tab {
+transition: all 0.3s ease;
+}
+
+/* :where(.css-dev-only-do-not-override-77tu7h).ant-tabs .ant-tabs-tab+.ant-tabs-tab {
+margin: 0 0 0 2px;
+} */
+
+.scrollable-popup {
+  max-height: 300px;  /* Set a max height for scrolling */
+  overflow-y: auto;   /* Enable vertical scrolling */
+}
+
+.scrollable-popup::-webkit-scrollbar {
+  width: 5px; /* Reduce scrollbar width */
+}
+
+.scrollable-popup::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5); /* Light-colored scrollbar */
+  border-radius: 5px; /* Round scrollbar edges */
+}
+
+.scrollable-popup::-webkit-scrollbar-track {
+  background: transparent; /* Hide track background */
+}

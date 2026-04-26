@@ -1,0 +1,11 @@
+.drop-down{
+    width: 19vw;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.down-butt{
+    margin: 0;
+}

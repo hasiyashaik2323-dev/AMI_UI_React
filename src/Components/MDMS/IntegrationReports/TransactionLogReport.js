@@ -1,0 +1,374 @@
+import React, { useEffect, useState } from "react";
+import {
+  Table,
+  DatePicker,
+  Select,
+  Button,
+  Space,Col,Row,Pagination,
+  message as antdMessage,
+  Empty,
+} from "antd";
+import dayjs from "dayjs";
+import 'antd/dist/reset.css';
+import * as ExcelJS from "exceljs";
+import { saveAs } from "file-saver";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
+import { DownloadOutlined } from '@ant-design/icons';
+import FloatingFormItem from "../Others/FloatingFormItem";
+
+
+
+const { Option } = Select;
+
+const TransactionLogReport = () => {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [fromDate, setFromDate] = useState((null));
+  const [toDate, setToDate] = useState((null));
+  const [pageSize, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [reportData, setReportData] = useState([]);
+
+
+  const tokenUrl = "/api/server5/MDMS-0.0.1/oauth/token";
+
+  const fetchData = async (fromDate, toDate) => {
+  if (!fromDate || !toDate) {
+    antdMessage.warning("Please select From Date and To Date");
+    return;
+  }
+
+  setLoading(true);
+  try {
+    const tokenResponse = await fetch(tokenUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "password",
+        username: "Admin",
+        password: "Admin@123",
+        client_id: "fooClientId",
+        client_secret: "secret",
+      }),
+    });
+
+    if (!tokenResponse.ok) throw new Error("Failed to fetch access token");
+
+    const tokenData = await tokenResponse.json();
+    const accessToken = tokenData.access_token;
+
+    const formattedFromDate = dayjs(fromDate).format("YYYY-MM-DD");
+    const formattedToDate = dayjs(toDate).format("YYYY-MM-DD");
+
+    const start = (currentPage - 1) * pageSize;
+
+    const apiUrl = `/api/server6/MDMS-0.0.1/WS/getTransactionLogRecords?FromDate=${formattedFromDate}&ToDate=${formattedToDate}&draw=2&length=${pageSize}&start=${start}`;
+
+    const apiResponse = await fetch(apiUrl, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!apiResponse.ok) throw new Error("Failed to fetch report");
+
+    const result = await apiResponse.json();
+    const cleaned =
+      result?.data?.map((item, idx) => ({ ...item, SNo: idx + 1 })) || [];
+
+    setData(cleaned);
+    setReportData(cleaned);
+  } catch (error) {
+    antdMessage.error(error.message || "Unknown error occurred");
+  } finally {
+    setLoading(false);
+  }
+};
+
+  useEffect(() => {
+    // fetchData(); // Optional: remove auto-fetch if only needed after Submit
+  }, []);
+
+  const columns =[
+  { title: "Request Received From", dataIndex: "REQUEST_RECEIVED_FROM", key: "REQUEST_RECEIVED_FROM" },
+  { title: "Type Of Request", dataIndex: "TYPE_OF_REQUEST", key: "TYPE_OF_REQUEST" },
+  { title: "Request Payload", dataIndex: "REQUEST_PAYLOAD", key: "REQUEST_PAYLOAD" },
+  { title: "Response Payload", dataIndex: "RESPONSE_PAYLOAD", key: "RESPONSE_PAYLOAD" },
+  { title: "Request Time", dataIndex: "REQUEST_RECEIVED_TIME", key: "REQUEST_RECEIVED_TIME" },
+  { title: "Response Time", dataIndex: "RESPONSE_SENT_TIME", key: "RESPONSE_SENT_TIME" },
+
+  ];
+
+  // -------------------
+  //  Export Functions 
+  // -------------------
+  const exportExcel = async () => {
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("SMS Transaction Report");
+
+    worksheet.addRow([
+      "SNo",
+      "Mobile Number",
+      "Message",
+      "Request Time",
+      "Response Time",
+      "Status",
+    ]).font = { bold: true };
+
+    data.forEach((row) => {
+      worksheet.addRow([
+        row.SNo,
+        row.MobileNumber,
+        row.Message,
+        row.requestTime,
+        row.responseTime,
+        row.Status,
+      ]);
+    });
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    saveAs(
+      new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      }),
+      "smsTransactionReport.xlsx"
+    );
+  };
+
+  const exportCSV = () => {
+    const header = "SNo,Mobile Number,Message,Request Time,Response Time,Status";
+    const rows = data.map((row) =>
+      [row.SNo, row.MobileNumber, row.Message, row.requestTime, row.responseTime, row.Status].join(",")
+    );
+    const csvContent = [header, ...rows].join("\n");
+
+    saveAs(new Blob([csvContent], { type: "text/csv;charset=utf-8;" }), "smsTransactionReport.csv");
+  };
+
+  const exportPDF = () => {
+    const doc = new jsPDF();
+    doc.text("SMS Transaction Report", 14, 10);
+    doc.autoTable({
+      head: [["SNo", "Mobile Number", "Message", "Request Time", "Response Time", "Status"]],
+      body: data.map((row) => [
+        row.SNo,
+        row.MobileNumber,
+        row.Message,
+        row.requestTime,
+        row.responseTime,
+        row.Status,
+      ]),
+    });
+    doc.save("smsTransactionReport.pdf");
+  };
+
+ const handleSubmit = () => {
+  if (!fromDate || !toDate) {
+    antdMessage.warning("Please select From Date and To Date");
+    return;
+  }
+
+  fetchData(fromDate, toDate);
+};
+
+
+
+
+      
+    // Pagination logic start
+      const totalEntries = reportData.length;
+    
+      const paginatedData = reportData.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize
+      );
+    
+      const renderFooter = () => {
+        const start = totalEntries === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+        const end = Math.min(currentPage * pageSize, totalEntries);
+    
+         return (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              padding: "8px 16px",
+            }}
+          >
+            <div>{`Showing entries ${start} to ${end} of ${totalEntries}`}</div>
+    
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Pagination
+                simple
+                current={currentPage}
+                pageSize={pageSize}
+                total={totalEntries}
+                onChange={(page) => setCurrentPage(page)}
+              />
+              <Select
+                size="small"
+                value={pageSize}
+                onChange={(value) => {
+                  setPageSize(value);
+                  setCurrentPage(1);
+                }}
+                getPopupContainer={triggerNode => triggerNode.parentNode}
+              >
+                <Option value={10}>10 / page</Option>
+                <Option value={20}>20 / page</Option>
+                <Option value={30}>30 / page</Option>
+                <Option value={50}>50 / page</Option>
+              </Select>
+    
+    
+            </div>
+          </div>
+        );
+      };
+    // Pagination logic start
+    
+
+
+
+
+  return (
+    <div style={{ padding: 24 }}>
+           <Row gutter={[16, 16]} align="middle" style={{ marginBottom: 20 }}>
+  <Col xs={24} sm={12} md={5}>
+    <FloatingFormItem 
+    label={
+                  <>
+                    <span className="text-danger">*</span>From Date
+                  </>
+                }
+                value={fromDate}
+                 style={{ width: "100%" }}
+    >
+      <DatePicker
+        value={fromDate}
+        onChange={(date) => setFromDate(date)}
+        format="YYYY-MM-DD"
+        style={{ width: "100%" }}
+      />
+    </FloatingFormItem>
+  </Col>
+
+  <Col xs={24} sm={12} md={5}>
+    <FloatingFormItem 
+    
+    label={
+                  <>
+                    <span className="text-danger">*</span>To Date
+                  </>
+                }
+                value={toDate}
+                 style={{ width: "100%" }}
+                >
+      <DatePicker
+        value={toDate}
+        onChange={(date) => setToDate(date)}
+        format="YYYY-MM-DD"
+        style={{ width: "100%" }}
+      />
+    </FloatingFormItem>
+  </Col>
+
+  
+
+
+
+
+
+  <Col xs={24} sm={12} md={4}>
+     <Button
+                  type="primary"
+                  className="mdms-buttons"
+                  onClick={handleSubmit}
+                >
+                  Submit
+                </Button>
+  </Col>
+</Row>
+
+      {/* Export Buttons */}
+      <div
+        className="d-flex align-items-center"
+        style={{
+          marginLeft: "8px",
+          marginBottom: "12px", // Extra space before the table
+        }}
+      >
+        <Button
+          size="sm"
+          icon={<DownloadOutlined style={{ fontSize: "12px" }} />}
+          style={{
+            backgroundColor: "#3e5c76",
+            borderColor: "#3e5c76",
+            color: "white",
+            borderRadius: 0,
+            paddingLeft: 16,
+            paddingRight: 16,
+            height: "30px",
+            marginRight: "8px",
+          }}
+          onClick={exportExcel}
+        >
+          Excel
+        </Button>
+        <Button
+          size="sm"
+          icon={<DownloadOutlined style={{ fontSize: "12px" }} />}
+          style={{
+            backgroundColor: "#3e5c76",
+            borderColor: "#3e5c76",
+            color: "white",
+            borderRadius: 0,
+            paddingLeft: 16,
+            paddingRight: 16,
+            height: "30px",
+            marginRight: "8px",
+          }}
+          onClick={exportCSV}
+        >
+          CSV
+        </Button>
+        <Button
+          size="sm"
+          icon={<DownloadOutlined style={{ fontSize: "12px" }} />}
+          style={{
+            backgroundColor: "#3e5c76",
+            borderColor: "#3e5c76",
+            color: "white",
+            borderRadius: 0,
+            paddingLeft: 16,
+            paddingRight: 16,
+            height: "30px",
+          }}
+          onClick={exportPDF}
+        >
+          PDF
+        </Button>
+      </div>
+
+      {/* Pagination Custom Table */}
+            <Table
+              className="custom-table"
+              columns={columns}
+              dataSource={paginatedData}
+              rowKey={(record, index) => record.SNo || record.AccountNumber || index}
+              pagination={false}
+              scroll={{ x: "max-content" }}
+              bordered
+              loading={loading}
+              footer={renderFooter}
+            />
+
+    </div>
+  );
+};
+
+export default TransactionLogReport;

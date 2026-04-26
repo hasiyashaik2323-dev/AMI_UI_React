@@ -1,0 +1,28 @@
+{
+  "files": {
+    "main.css": "/static/css/main.6f93c920.css",
+    "main.js": "/static/js/main.d1091cc9.js",
+    "static/js/213.baa438a1.chunk.js": "/static/js/213.baa438a1.chunk.js",
+    "static/js/917.86b43f4a.chunk.js": "/static/js/917.86b43f4a.chunk.js",
+    "pdfmake.js": "/static/js/pdfmake.25a727c4.chunk.js",
+    "canvg.js": "/static/js/canvg.647c7ad3.chunk.js",
+    "xlsx.js": "/static/js/xlsx.b25b9600.chunk.js",
+    "static/js/817.cfb8152f.chunk.js": "/static/js/817.cfb8152f.chunk.js",
+    "static/media/i1": "/static/media/i1.7d70dd04abe5757613b2",
+    "static/media/i3": "/static/media/i3.37a5916010d640a83389",
+    "static/media/img2.gif": "/static/media/img2.6fdf6f7f6e2cdc0643c0.gif",
+    "index.html": "/index.html",
+    "main.6f93c920.css.map": "/static/css/main.6f93c920.css.map",
+    "main.d1091cc9.js.map": "/static/js/main.d1091cc9.js.map",
+    "213.baa438a1.chunk.js.map": "/static/js/213.baa438a1.chunk.js.map",
+    "917.86b43f4a.chunk.js.map": "/static/js/917.86b43f4a.chunk.js.map",
+    "pdfmake.25a727c4.chunk.js.map": "/static/js/pdfmake.25a727c4.chunk.js.map",
+    "canvg.647c7ad3.chunk.js.map": "/static/js/canvg.647c7ad3.chunk.js.map",
+    "xlsx.b25b9600.chunk.js.map": "/static/js/xlsx.b25b9600.chunk.js.map",
+    "817.cfb8152f.chunk.js.map": "/static/js/817.cfb8152f.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6f93c920.css",
+    "static/js/main.d1091cc9.js"
+  ]
+}

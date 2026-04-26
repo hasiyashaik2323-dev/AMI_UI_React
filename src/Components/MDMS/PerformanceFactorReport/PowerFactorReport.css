@@ -1,0 +1,68 @@
+.container {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  /* Optional: limit max-width for consistency on large screens */
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.form-box {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.network-select {
+  width: 100%;
+}
+
+.mdms-buttons {
+  background-color: #3e5c76;
+  border-color: #3e5c76;
+  color: white;
+  height: 38px;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.export-btn {
+  background-color: #3e5c76;
+  border-color: #3e5c76;
+  color: #fff;
+  border-radius: 4px;
+  padding: 4px 16px;
+}
+
+/* Helps align fields consistently in the grid */
+.ant-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Space below each grid-col for perfect vertical rhythm */
+.ant-col > * {
+  margin-bottom: 0;
+}
+
+/* Optional: add spacing between FloatingFormItem or antd FormItem elements */
+.floating-form-item,
+.ant-form-item {
+  margin-bottom: 16px;
+}
+
+/* Responsive: stack all cols full-width on small screens */
+@media (max-width: 600px) {
+  .container {
+    padding: 8px;
+  }
+  .form-box {
+    padding: 8px;
+  }
+}

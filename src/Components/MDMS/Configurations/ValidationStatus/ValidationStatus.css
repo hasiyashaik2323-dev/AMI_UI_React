@@ -1,0 +1,138 @@
+.container {
+  max-width: 16px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 20%;
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: flex-start;  /* or center if you want */
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #e0e0e0;
+  
+}
+
+.tab-button.active {
+  background-color: #3e5c76;
+  color: white;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 76%;
+}
+/* Default tab style */
+.validation-tabs .ant-tabs-tab {
+  background-color: #eee;
+  color: #000;
+  border-radius: 4px 4px 0 0;
+  padding: 8px 16px;
+  margin-right: 4px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.validation-tabs .ant-tabs-tab-active {
+  background-color: #fff !important;
+  color: #000 !important;
+  border: none !important;
+}
+
+.validation-tabs .ant-tabs-tabpane.ant-tabs-tabpane-active{
+  border: none !important;
+}
+
+.submit-button {
+  background-color: #3f556e;
+  color: white;
+  padding: 5px 9px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 75px;
+  margin-left: 80px;
+}
+
+
+
+ 
+/* Table headers colour onclick  */
+.ant-table-thead > tr > th {
+  background-color: #3e5c76 !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* Border Removing */
+#rc-tabs-0-panel-validationStatus .container {
+  border: none !important;
+  background-color: transparent !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

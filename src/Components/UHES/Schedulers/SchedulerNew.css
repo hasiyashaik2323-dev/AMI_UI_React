@@ -1,0 +1,4 @@
+.modal-body-scrollable {
+  max-height: 70vh;  /* scroll if modal content is taller than viewport */
+  overflow-y: auto;
+}

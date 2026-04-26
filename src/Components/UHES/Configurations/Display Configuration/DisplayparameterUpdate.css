@@ -1,0 +1,17 @@
+/* DisplayparameterUpdate.css */
+.custom-select {
+    width: 280px !important; /* Decrease width */
+    height: 40px !important; /* Decrease height */
+    margin-bottom: 10px !important;
+  }
+  
+  .custom-textfield {
+    width: 280px !important; /* Decrease width */
+  }
+  
+  .custom-button {
+    width: 100px !important; /* Decrease width */
+    height: 40px !important; /* Decrease height */
+    margin-top: 15px !important; /* Add some margin */
+    margin: 10px !important;
+  }

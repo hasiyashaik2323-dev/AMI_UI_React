@@ -1,0 +1,11 @@
+/* Set width for all Select boxes in NetworkHeirarchy */
+.network-select {
+  width: 300px;       /* adjust as needed */
+  min-width: 250px;   /* optional, ensures minimum size */
+}
+
+/* Set width for all TreeSelect boxes */
+.network-treeselect {
+  width: 300px;
+  min-width: 250px;
+}

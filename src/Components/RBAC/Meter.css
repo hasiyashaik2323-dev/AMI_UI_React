@@ -1,0 +1,401 @@
+/* pagination cells css */
+.compact-row td {
+padding: 4px 8px;   /* Tightens cell spacing */
+  height: 5px;       /* Optional: force row height */
+  line-height: 1.0;   /* Fine-tune text alignment */
+}
+
+/* Pagination table */
+.ant-table-cell {
+  padding: 4px 8px !important;
+}
+
+
+/* Showing Entities start*/
+.ant-pagination {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+}
+ 
+/* Step 2: Force total-text to left */
+.ant-pagination-total-text {
+  margin-right: auto !important;
+}
+ 
+/* Step 3: Optional: Ensure the remaining items are grouped neatly */
+.ant-pagination > li:not(.ant-pagination-total-text) {
+  margin-left: 4px; /* space between controls */
+}
+ 
+/* Showing Entities  end */
+ 
+
+/* Data table header sname css */
+/* This targets the header row */
+.custom-header-table .ant-table-thead > tr > th {
+  background-color: #3e5c76; /* Replace with your desired background */
+}
+
+/* Optional: keep your header text color if you don’t want inline spans */
+.custom-header-table .ant-table-thead > tr > th {
+  color: rgb(252, 249, 249);
+  font-weight: bold; /* Optional: make text bold */
+}
+
+
+  /* Make sure AntD pagination section fits inside the table border */
+  .ant-table-wrapper .ant-pagination {
+    padding: 5px !important;
+    margin: 0 !important; 
+  }
+
+  .ant-table-wrapper .ant-pagination-total-text {
+    margin-right: 16px;
+  }
+
+
+
+.cmds-tables {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  height: 50% !important;
+}
+
+/* Styles for custom date input wrapper */
+.custom-date-input-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.custom-date-input {
+  width: 100%;
+  padding-right: 70px;
+}
+
+.custom-calendar-icon {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #3e5c76;
+}
+
+
+/* --- Reload css --- */
+
+.form-title-RBAC {
+background-color: #3e5c76;
+  padding: 4px !important;
+  margin-left: 12px !important;
+  width: calc(100% - 22px) !important;
+  color: white;
+  text-align: left;
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+
+.reload-icon {
+  color: #e4e7ec;
+  cursor: pointer;
+  font-size: 19px;
+  margin-right: 15px;
+}
+
+
+/* new-buuton-css */
+
+.new-button{
+  padding: 2px 8px;
+  font-size: 14px;
+  width: 50px;
+  color: #dbdbecff;
+  background-color: #3e5c76;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border-radius: 5px;
+}
+
+/* pagination buttons css */
+.pagination-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/* search button css */
+.custom-search-input {
+  width: 200px !important;
+  height: 32px !important;
+  padding: 2px 8px !important;
+  font-size: 12px;
+  border: 2px solid #03090f !important;
+}
+
+/* serach filter css */
+.search-filter {
+  width: 200px;
+  display: inline-block;
+  height: 35px;
+  padding-top: 10px;
+  
+}
+
+
+/*submit*/
+.submit-button {
+  padding: 2px 8px;
+  font-size: 15px;
+  width: 100px;
+  height: 38px;
+   color: #dbdbecff !important;
+  background-color: #3e5c76 !important;
+   text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border-radius: 5px;
+}
+
+
+/*cancel*/
+.cancel-button {
+  padding: 2px 8px;
+  font-size: 15px;
+  width: 100px;
+  height: 38px;
+   color: #dbdbecff;
+  background-color: #3e5c76;
+   text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border-radius: 5px;
+}
+
+
+/* submit and cancel button placement css in creation and update form */
+.spaced-flex-start {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem; /* This is equivalent to Bootstrap's gap-2 */
+}
+
+
+
+
+/* Export excel button css */
+.export-excel-button {
+  padding: 2px 8px;
+  font-size: 12px;
+  background-color: #3e5c76; /* Bootstrap's btn-success green */
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  margin-right: 0.5rem; /* Equivalent to Bootstrap's me-2 */
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  width: 70px;
+}
+
+.export-excel-button:hover {
+  background-color: #3e5c76; /* Darker green on hover */
+}
+
+
+
+/* export csv button css */
+
+.export-csv-button {
+  padding: 2px 8px;
+  font-size: 12px;
+  background-color: #3e5c76; /* Bootstrap's btn-info blue */
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  margin-right: 0.5rem; /* Equivalent to Bootstrap's me-2 */
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  width: 70px;
+}
+
+.export-csv-button:hover {
+  background-color: #3e5c76; /* Slightly darker blue on hover */
+}
+
+
+/* export pdf button css */
+.export-pdf-button {
+  padding: 2px 8px;
+  font-size: 12px;
+  background-color: #3e5c76; /* Bootstrap's btn-danger red */
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  margin-right: 0.5rem; /* Equivalent to Bootstrap's me-2 */
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  width: 70px;
+}
+
+.export-pdf-button:hover {
+  background-color: #3e5c76; /* Darker red on hover */
+}
+
+
+/* space between export buttons and data table */
+.custom-flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem; /* mb-2 */
+  /* margin-top: 1rem;      mt-3 */
+}
+
+/* side boarder for screen */
+.boarder-container {
+  padding: 1rem; /* Equivalent to Bootstrap's p-3 */
+  /* border: #03090f 1px solid; Equivalent to Bootstrap's border */
+}
+
+/* export buttons and new button placement   */
+.custom-flex-container {
+  display: flex;
+  flex-direction: row; /* or column, depending on your layout */
+  justify-content: space-between; /* or center, flex-start, etc. */
+  align-items: center; /* or flex-start, stretch, etc. */
+  gap: 1rem; /* optional spacing between items */
+}
+/* export buttons and new button placement   */
+.custom-flex-center {
+  display: flex;
+  align-items: center;
+}
+
+
+/* ✅ Custom styling for uploader */
+.custom-uploader {
+  margin-bottom: 10px;
+  padding: 12px;
+  font-size: 12px;
+  background-color: #faf7f7;
+  border: 2px dashed #3e5c76;
+  border-radius: 8px;
+  width: 100%;              /* full width by default */
+  max-width: 100%;         /* optional limit */
+  height: 110px;        /* give it proper height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ✅ Icon size */
+.custom-uploader .ant-upload-drag-icon {
+  font-size: 15px !important;
+  color: #3e5c76;
+}
+
+/* ✅ Text inside uploader */
+.custom-uploader .ant-upload-text {
+  font-size: 13px !important;
+  color: #333;
+  margin: 0;
+}
+
+
+.floating-form-item {
+  position: relative;
+  margin-bottom: 5px !important;
+}
+
+.floating-form-item .ant-select {
+  height: 35px;
+}
+
+.floating-form-item .ant-input {
+  height: 35px;
+}
+
+.floating-form-item .ant-   {
+  height: 35px;
+}
+
+.floating-form-item .ant-picker{
+  height: 35px !important; /* You can change this to whatever you want */
+  padding: 6px 12px; /* Optional: Adjust padding */
+  border-radius: 6px; /* Optional: Smooth corners */
+  font-size: 14px;
+}
+
+.floating-form-item .ant-form-item-label {
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  padding: 0 4px;
+  background: #fff;
+  height: 25px;
+  z-index: 1;
+  color: #999;
+  font-size: 12px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.floating-form-item.filled .ant-form-item-label,
+.floating-form-item.focused .ant-form-item-label {
+  top: -15px;
+  font-size: 12px;
+  color: none;
+}
+
+
+/* ✅ Border and shadow on focus-consumer save */
+.header-style {
+    background-color: #3e5c76;  /* Blue background */
+    color: #ffffff;             /* White text */
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 12px;          /* Adds space inside the header */
+    border-radius: 4px;         /* Rounded corners */
+}
+
+
+/* Dashboard css */
+.dashboard-card {
+  background-color: #e8f4fd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  overflow: hidden;
+  height: 400px;
+}
+
+
+/* antd date picker */
+
+.floating-form-item .ant-picker{
+  height: 35px !important; /* You can change this to whatever you want */
+  padding: 6px 12px; /* Optional: Adjust padding */
+  border-radius: 6px; /* Optional: Smooth corners */
+  font-size: 14px;
+}
